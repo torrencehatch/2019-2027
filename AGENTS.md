@@ -1,9 +1,14 @@
 # 2019.ink development direction
 
-- Preserve the black background, original animated Ghastly Panic logo, and restrained modern/retro digital aesthetic.
-- Main storefront: centered animated logo, a slight scroll to six merchandise icons in a 3-by-2 grid on desktop, product details in overlays.
-- Keep the original Swedish manifesto in info.html, with animated typography, no inbound navigation, and noindex. Unlisted is not private.
-- Merchandise art is currently missing; preserve the neutral placeholder icons until artwork is supplied.
-- Checkout is a prototype, not real payment processing. Do not claim orders are placed or deploy to production without approval.
-- Existing fonts are expected in the fonts/ directory. Copy the original assets locally and verify redistribution rights before publishing.
-- Preview changes locally and keep the existing site design unless asked to change it.
+- Preserve the pure black background, original animated Ghastly Panic logo, and minimal retro-digital aesthetic.
+- Keep sixteen unlabeled shirt silhouettes in four columns and four rows, with scroll space above and below. Keep the existing placeholders until merchandise artwork is supplied.
+- Keep the Swedish manifesto at public/info.html, with its animation and noindex. Leave it unlinked. Anyone with the URL can access it.
+
+## Cloudflare Workers Static Assets
+
+- The Worker is named 2019-2027. Its root configuration is wrangler.jsonc. The site uses only Static Assets and needs no build step or Worker script.
+- Only public/ is served. Keep both HTML pages, fonts under public/fonts/, and any approved merchandise images or frontend assets there. Keep Git metadata, project instructions, Wrangler files, legacy GitHub Pages CNAME, local environment files, and credentials outside public/. Verify font redistribution rights before public deployment.
+- From the repository root, run `npx wrangler dev --ip 127.0.0.1 --port 8765` and visit http://127.0.0.1:8765/. Verify the animated logo, fonts, 4-by-4 shirt grid, separate manifesto and 404s for files outside public/. For a simple static preview, run `python -m http.server 8765 --bind 127.0.0.1 --directory public`.
+- Run `npx wrangler deploy --dry-run` to check configuration and packaging without publishing.
+- With explicit deployment approval, authenticate Wrangler to the intended Cloudflare account and run `npx wrangler deploy` from the repository root. Verify the Worker URL before attaching 2019.ink as a Workers Custom Domain and coordinating the DNS cutover from GitHub Pages. Keep the old site available until the cutover is approved. Do not commit credentials.
+- If GitHub Pages still serves the live site from main and /(root), push the migration to a review branch and coordinate the merge with the cutover. The site entry point moves out of the repository root.
