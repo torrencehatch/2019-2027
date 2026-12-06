@@ -58,5 +58,25 @@ function draw(o,still=false){const {canvas,source,ctx}=o;ctx.clearRect(0,0,canva
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{const o=instances.find(v=>v.canvas===e.target);if(o){o.visible=e.isIntersecting;if(o.visible)draw(o,reduced.matches)}}),{rootMargin:'30px'});
 function tick(t){if(!document.hidden&&!reduced.matches&&t-last>=30){last=t;instances.forEach(o=>{if(o.visible)draw(o)})}animationId=requestAnimationFrame(tick)}
 function rebuild(){instances.forEach(o=>{observer.unobserve(o.canvas);o.canvas.remove()});instances.length=0;document.querySelectorAll('.fuzzy').forEach(el=>{let fallback=el.querySelector('.fallback');if(!fallback){fallback=document.createElement('span');fallback.className='fallback';fallback.textContent=el.textContent;el.replaceChildren(fallback)}fallback.classList.remove('sr');const text=fallback.textContent;const isLogo=el.hasAttribute('data-logo');const style=getComputedStyle(el);let size=parseFloat(style.fontSize);const width=Math.min(el.parentElement.clientWidth-(isLogo?32:48),isLogo?1200:772);const c=document.createElement('canvas'),source=document.createElement('canvas'),ctx=c.getContext('2d'),s=source.getContext('2d');s.font=`${size}px Ghastly`;if(isLogo&&s.measureText(text).width>width-30){size*= (width-30)/s.measureText(text).width;s.font=`${size}px Ghastly`};const lines=[];if(isLogo)lines.push(text);else{let line='';for(const word of text.split(/\s+/)){const test=line?line+' '+word:word;if(line&&s.measureText(test).width>width-22){lines.push(line);line=word}else line=test}if(line)lines.push(line)}const metrics=lines.map(line=>s.measureText(line));const pad=12;const ascent=Math.max(...metrics.map(m=>m.actualBoundingBoxAscent));const descent=Math.max(...metrics.map(m=>m.actualBoundingBoxDescent));const step=Math.max(size*1.10,ascent+descent+4);const w=Math.ceil(Math.max(...metrics.map(m=>Math.max(m.width,m.actualBoundingBoxLeft+m.actualBoundingBoxRight)))+pad*2);const h=Math.ceil(ascent+descent+(lines.length-1)*step+pad*2);source.width=c.width=w;source.height=c.height=h;s.font=`${size}px Ghastly`;s.textAlign='center';s.textBaseline='alphabetic';s.fillStyle='#fff';lines.forEach((line,i)=>s.fillText(line,w/2,pad+ascent+i*step));c.setAttribute('aria-hidden','true');fallback.classList.add('sr');el.append(c);const o={canvas:c,source,ctx,hover:false,visible:true,scale:isLogo?1:Math.max(.34,size/125)};c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')o.hover=true});c.addEventListener('pointerleave',()=>o.hover=false);instances.push(o);draw(o,reduced.matches);observer.observe(c)})}
-(async()=>{try{await document.fonts.load('48px Ghastly');await document.fonts.ready;if(!document.fonts.check('48px Ghastly'))return;rebuild();animationId=requestAnimationFrame(tick);let timer;window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(rebuild,150)});reduced.addEventListener('change',()=>instances.forEach(o=>draw(o,reduced.matches)))}catch(e){console.warn('Original font unavailable; showing readable text.',e)}})();
+(async () => {
+  try {
+    await document.fonts.load('48px Ghastly');
+    await document.fonts.ready;
+    if (!document.fonts.check('48px Ghastly')) return;
+    rebuild();
+    animationId = requestAnimationFrame(tick);
+    let layoutWidth = document.documentElement.clientWidth;
+    let timer;
+    window.addEventListener('resize', () => {
+      const width = document.documentElement.clientWidth;
+      if (width === layoutWidth) return;
+      layoutWidth = width;
+      clearTimeout(timer);
+      timer = setTimeout(rebuild, 150);
+    });
+    reduced.addEventListener('change', () => instances.forEach(o => draw(o, reduced.matches)));
+  } catch (error) {
+    console.warn('Original font unavailable; showing readable text.', error);
+  }
+})();
 </script></body></html>

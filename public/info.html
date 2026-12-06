@@ -2,23 +2,62 @@
 <html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#000000"><title>2019 ink</title><link rel="preload" href="fonts/Ghastly Panic.woff2" as="font" type="font/woff2" crossorigin><style>
 @font-face{font-family:Ghastly;src:url('fonts/Ghastly Panic.woff2') format('woff2');font-display:swap}
 *{box-sizing:border-box}
-html{background:#000;color:#fff;scroll-behavior:smooth;overflow-anchor:none}
+html{background:#000;color:#fff;overflow-anchor:none}
 body{margin:0;-webkit-font-smoothing:antialiased}
 canvas{display:block;max-width:100%;height:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.manifesto{margin:0 auto;max-width:820px;min-height:calc(100vh + 48px);min-height:calc(100svh + 48px);padding:clamp(130px,22vh,250px) 24px 100px;text-align:center}
+.manifesto{margin:0 auto;max-width:820px;min-height:calc(100vh + 48px);min-height:calc(100svh + 48px);padding:clamp(130px,22vh,250px) 24px 100px;padding-top:clamp(130px,22lvh,250px);text-align:center}
 .manifesto p{margin:0 0 35px;font-family:Ghastly,Impact,sans-serif;font-weight:normal;font-size:clamp(29px,4.3vw,49px);line-height:1.12}
 .manifesto p:last-child{margin-bottom:0}
 .manifesto canvas{margin:0 auto}
 .manifesto .fallback{white-space:normal}
 @media(max-width:600px){.manifesto{padding:120px 17px 65px}.manifesto p{margin-bottom:25px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body><main class="manifesto" lang="sv" aria-label="Manifesto"><p class="fuzzy">Jag kände det i mina ben när jag tittade i spegeln. Bilden som såg tillbaka på mig var så märklig och vacker att jag nästan kände en gnista av känslor i mitt kalla hjärta.</p>
 <p class="fuzzy">Om jag hade dött i det ögonblicket skulle det ha varit en fantastisk stund för världen att förstå att jag hade levt, för första gången i hela min existens. Kanske såg jag äntligen det äkta, just där och då, långt från början.</p>
 <p class="fuzzy">Det var en enastående upplevelse. Resan hade varit så lång att jag nästan glömde hur mycket vi hade förlorat.</p>
 <p class="fuzzy">Jag har inget kvar att göra.</p>
 <p class="fuzzy">Min enda begäran till dig, när tiden kommer: Smycka mitt hjärta och för mig hem. Jag kommer att ta emot det som väntar mig med värdighet oavsett konsekvenser oavsett utfall.</p></main>
 <script>
+let finishTransition;
+let canvasLayoutPending = false;
+let settleTimer;
+let scrolling = false;
+let touching = false;
+const hasScrollEnd = 'onscrollend' in document;
+const viewport = window.visualViewport;
+
+function scheduleSettledLayout() {
+  clearTimeout(settleTimer);
+  if (!canvasLayoutPending && !finishTransition) return;
+  if (scrolling || touching || Math.abs((viewport?.scale ?? 1) - 1) > .01) return;
+
+  settleTimer = setTimeout(() => {
+    if (canvasLayoutPending) {
+      canvasLayoutPending = false;
+      rebuild();
+    }
+    finishTransition?.();
+  }, 160);
+}
+
+window.addEventListener('scroll', () => {
+  if (!canvasLayoutPending && !finishTransition) return;
+  scrolling = hasScrollEnd;
+  scheduleSettledLayout();
+}, { passive: true });
+document.addEventListener('scrollend', () => {
+  scrolling = false;
+  scheduleSettledLayout();
+}, { passive: true });
+function trackTouch(event) {
+  touching = event.touches.length > 0;
+  scheduleSettledLayout();
+}
+for (const type of ['touchstart', 'touchend', 'touchcancel']) {
+  window.addEventListener(type, trackTouch, { passive: true });
+}
+viewport?.addEventListener('resize', scheduleSettledLayout, { passive: true });
+
 async function appendStorefront() {
   const response = await fetch('./');
   if (!response.ok) throw new Error(`Could not load storefront (${response.status})`);
@@ -34,27 +73,27 @@ async function appendStorefront() {
   page.querySelectorAll('script').forEach(script => script.remove());
   document.head.append(style);
   manifesto.after(...page.body.children);
-  if (instances.length) rebuild();
+  if (instances.length) renderFuzzy([hero.querySelector('.fuzzy')]);
 
-  function finishTransition() {
+  finishTransition = () => {
     const heroTop = hero.getBoundingClientRect().top;
     if (heroTop > 0) return;
 
-    window.removeEventListener('scroll', finishTransition);
+    finishTransition = undefined;
     manifesto.remove();
     for (const instance of instances.filter(({ canvas }) => !canvas.isConnected)) {
       observer.unobserve(instance.canvas);
       instances.splice(instances.indexOf(instance), 1);
     }
-    window.scrollTo({ top: -heroTop, behavior: 'instant' });
+    // Rebase the same storefront position after the gesture and momentum end.
+    window.scrollTo(0, -heroTop);
     manifestoStyle.remove();
     entry.hidden = false;
     document.documentElement.lang = page.documentElement.lang;
     document.querySelector('meta[name="robots"]').remove();
     history.replaceState(history.state, '', './');
-  }
-
-  window.addEventListener('scroll', finishTransition, { passive: true });
+  };
+  scheduleSettledLayout();
 }
 appendStorefront().catch(error => {
   console.warn(error.message);
@@ -69,6 +108,156 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');const instances=[];
 function draw(o,still=false){const {canvas,source,ctx}=o;ctx.clearRect(0,0,canvas.width,canvas.height);if(still){ctx.drawImage(source,0,0);return}const intensity=(o.hover?.5:.2)*o.scale;for(let y=0;y<source.height;y++){const dx=Math.round(intensity*(Math.random()-.5)*30);ctx.drawImage(source,0,y,source.width,1,dx,y,source.width,1)}}
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{const o=instances.find(v=>v.canvas===e.target);if(o){o.visible=e.isIntersecting;if(o.visible)draw(o,reduced.matches)}}),{rootMargin:'30px'});
 function tick(t){if(!document.hidden&&!reduced.matches&&t-last>=30){last=t;instances.forEach(o=>{if(o.visible)draw(o)})}animationId=requestAnimationFrame(tick)}
-function rebuild(){instances.forEach(o=>{observer.unobserve(o.canvas);o.canvas.remove()});instances.length=0;document.querySelectorAll('.fuzzy').forEach(el=>{let fallback=el.querySelector('.fallback');if(!fallback){fallback=document.createElement('span');fallback.className='fallback';fallback.textContent=el.textContent;el.replaceChildren(fallback)}fallback.classList.remove('sr');const text=fallback.textContent;const isLogo=el.hasAttribute('data-logo');const style=getComputedStyle(el);let size=parseFloat(style.fontSize);const width=Math.min(el.parentElement.clientWidth-(isLogo?32:48),isLogo?1200:772);const c=document.createElement('canvas'),source=document.createElement('canvas'),ctx=c.getContext('2d'),s=source.getContext('2d');s.font=`${size}px Ghastly`;if(isLogo&&s.measureText(text).width>width-30){size*= (width-30)/s.measureText(text).width;s.font=`${size}px Ghastly`};const lines=[];if(isLogo)lines.push(text);else{let line='';for(const word of text.split(/\s+/)){const test=line?line+' '+word:word;if(line&&s.measureText(test).width>width-22){lines.push(line);line=word}else line=test}if(line)lines.push(line)}const metrics=lines.map(line=>s.measureText(line));const pad=12;const ascent=Math.max(...metrics.map(m=>m.actualBoundingBoxAscent));const descent=Math.max(...metrics.map(m=>m.actualBoundingBoxDescent));const step=Math.max(size*1.10,ascent+descent+4);const w=Math.ceil(Math.max(...metrics.map(m=>Math.max(m.width,m.actualBoundingBoxLeft+m.actualBoundingBoxRight)))+pad*2);const h=Math.ceil(ascent+descent+(lines.length-1)*step+pad*2);source.width=c.width=w;source.height=c.height=h;s.font=`${size}px Ghastly`;s.textAlign='center';s.textBaseline='alphabetic';s.fillStyle='#fff';lines.forEach((line,i)=>s.fillText(line,w/2,pad+ascent+i*step));c.setAttribute('aria-hidden','true');fallback.classList.add('sr');el.append(c);const o={canvas:c,source,ctx,hover:false,visible:true,scale:isLogo?1:Math.max(.34,size/125)};c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')o.hover=true});c.addEventListener('pointerleave',()=>o.hover=false);instances.push(o);draw(o,reduced.matches);observer.observe(c)})}
-(async()=>{try{await document.fonts.load('48px Ghastly');await document.fonts.ready;if(!document.fonts.check('48px Ghastly'))return;rebuild();animationId=requestAnimationFrame(tick);let timer;window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(rebuild,150)});reduced.addEventListener('change',()=>instances.forEach(o=>draw(o,reduced.matches)))}catch(e){console.warn('Original font unavailable; showing readable text.',e)}})();
+const swedishBase = { 'Å': 'A', 'Ä': 'A', 'Ö': 'O', 'å': 'a', 'ä': 'a', 'ö': 'o' };
+const swedishLetters = /[ÅÄÖåäö]/g;
+const accentOutline = [[-.49,.02],[-.53,-.17],[-.37,-.3],[-.31,-.46],[-.08,-.49],
+  [.1,-.55],[.23,-.39],[.46,-.32],[.49,-.09],[.59,.07],[.39,.17],[.33,.38],
+  [.13,.41],[-.01,.54],[-.16,.39],[-.36,.43],[-.4,.21]];
+const ringOpening = [[-.2,-.03],[-.13,-.18],[.05,-.21],[.17,-.08],[.2,.04],
+  [.09,.18],[-.07,.19],[-.18,.1]];
+
+function baseText(text) {
+  return text.replace(swedishLetters, letter => swedishBase[letter]);
+}
+
+function measureLine(ctx, text, size) {
+  const base = baseText(text);
+  const metrics = ctx.measureText(base);
+  const accents = Array.from(text.matchAll(swedishLetters), ({ 0: letter, index }) => {
+    const glyph = ctx.measureText(swedishBase[letter]);
+    // Measure through the base letter so its position includes the preceding kerning.
+    const advance = ctx.measureText(base.slice(0, index + 1)).width;
+    const x = advance - glyph.width + (glyph.actualBoundingBoxRight - glyph.actualBoundingBoxLeft) / 2 - metrics.width / 2;
+    const ring = letter === 'Å' || letter === 'å';
+    const diameter = size * (ring ? .15 : .085);
+    const y = -glyph.actualBoundingBoxAscent - size * .04 - diameter * .55;
+    return { x, y, diameter, ring };
+  });
+  return { base, metrics, accents };
+}
+
+function drawAccent(ctx, accent, center, baseline) {
+  const { x, y, diameter, ring } = accent;
+  const trace = (outline, offset, direction) => {
+    outline.forEach(([px, py], i) => {
+      const pointX = center + x + (offset + px * direction) * diameter;
+      const pointY = baseline + y + py * diameter;
+      if (i === 0) ctx.moveTo(pointX, pointY);
+      else ctx.lineTo(pointX, pointY);
+    });
+    ctx.closePath();
+  };
+  ctx.beginPath();
+  if (ring) {
+    trace(accentOutline, 0, 1);
+    trace(ringOpening, 0, 1);
+  } else {
+    trace(accentOutline, -.95, 1);
+    trace(accentOutline, .95, -1);
+  }
+  ctx.fill('evenodd');
+}
+
+function rebuild() {
+  instances.forEach(o => { observer.unobserve(o.canvas); o.canvas.remove(); });
+  instances.length = 0;
+  renderFuzzy(document.querySelectorAll('.fuzzy'));
+}
+
+function renderFuzzy(elements) {
+  elements.forEach(el => {
+    let fallback = el.querySelector('.fallback');
+    if (!fallback) {
+      fallback = document.createElement('span');
+      fallback.className = 'fallback';
+      fallback.textContent = el.textContent;
+      el.replaceChildren(fallback);
+    }
+    fallback.classList.remove('sr');
+    const text = fallback.textContent;
+    const isLogo = el.hasAttribute('data-logo');
+    let size = parseFloat(getComputedStyle(el).fontSize);
+    const width = Math.min(el.parentElement.clientWidth - (isLogo ? 32 : 48), isLogo ? 1200 : 772);
+    const canvas = document.createElement('canvas');
+    const source = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    const s = source.getContext('2d');
+    s.font = `${size}px Ghastly`;
+    if (isLogo && s.measureText(text).width > width - 30) {
+      size *= (width - 30) / s.measureText(text).width;
+      s.font = `${size}px Ghastly`;
+    }
+
+    const lines = [];
+    if (isLogo) {
+      lines.push(text);
+    } else {
+      let line = '';
+      for (const word of text.split(/\s+/)) {
+        const test = line ? line + ' ' + word : word;
+        if (line && s.measureText(test).width > width - 22) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+    }
+
+    const measured = lines.map(line => measureLine(s, line, size));
+    const pad = 12;
+    const ascent = Math.max(...measured.map(({ metrics }) => metrics.actualBoundingBoxAscent));
+    const descent = Math.max(...measured.map(({ metrics }) => metrics.actualBoundingBoxDescent));
+    const step = Math.max(size * 1.10, ascent + descent + 4);
+    const widthWithPad = Math.max(...measured.map(({ metrics }) =>
+      Math.max(metrics.width, metrics.actualBoundingBoxLeft + metrics.actualBoundingBoxRight))) + pad * 2;
+    const topPad = Math.max(pad, ...measured.flatMap(({ accents }, i) =>
+      accents.map(({ y, diameter }) => Math.ceil(-y + diameter * .55 - ascent - i * step))));
+    source.width = canvas.width = Math.ceil(widthWithPad);
+    source.height = canvas.height = Math.ceil(ascent + descent + (lines.length - 1) * step + topPad + pad);
+
+    s.font = `${size}px Ghastly`;
+    s.textAlign = 'center';
+    s.textBaseline = 'alphabetic';
+    s.fillStyle = '#fff';
+    const center = canvas.width / 2;
+    measured.forEach(({ base, accents }, i) => {
+      const baseline = topPad + ascent + i * step;
+      s.fillText(base, center, baseline);
+      accents.forEach(accent => drawAccent(s, accent, center, baseline));
+    });
+
+    canvas.setAttribute('aria-hidden', 'true');
+    fallback.classList.add('sr');
+    el.append(canvas);
+    const o = { canvas, source, ctx, hover: false, visible: true, scale: isLogo ? 1 : Math.max(.34, size / 125) };
+    canvas.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') o.hover = true; });
+    canvas.addEventListener('pointerleave', () => o.hover = false);
+    instances.push(o);
+    draw(o, reduced.matches);
+    observer.observe(canvas);
+  });
+}
+(async () => {
+  try {
+    await document.fonts.load('48px Ghastly');
+    await document.fonts.ready;
+    if (!document.fonts.check('48px Ghastly')) return;
+    canvasLayoutPending = true;
+    scheduleSettledLayout();
+    animationId = requestAnimationFrame(tick);
+    let layoutWidth = document.documentElement.clientWidth;
+    window.addEventListener('resize', () => {
+      const width = document.documentElement.clientWidth;
+      if (width === layoutWidth) return;
+      layoutWidth = width;
+      canvasLayoutPending = true;
+      scheduleSettledLayout();
+    });
+    reduced.addEventListener('change', () => instances.forEach(o => draw(o, reduced.matches)));
+  } catch (error) {
+    console.warn('Original font unavailable; showing readable text.', error);
+  }
+})();
 </script></body></html>
