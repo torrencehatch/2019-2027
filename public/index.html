@@ -19,6 +19,8 @@ body { margin: 0; }
 .shirts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(24px, 6vw, 64px) clamp(8px, 4vw, 36px); max-width: 1010px; margin: 0 auto; padding: 20px clamp(12px, 4vw, 40px) calc(max(100vh, 360px) + 20px); padding-bottom: calc(max(100svh, 360px) + 20px); }
 .shirts figure { margin: 0; text-align: center; }
 .shirts svg { display: block; width: 100%; max-width: 220px; height: auto; margin: auto; }
+.manifesto-link { position: fixed; inset: auto 0 0; height: 96px; z-index: 1; -webkit-tap-highlight-color: transparent; }
+.manifesto-link:focus-visible { outline: 1px solid #fff; outline-offset: -3px; }
 @media (max-width: 600px) {
   .hero h1 { font-size: clamp(90px, 40vw, 180px); }
 }
@@ -47,6 +49,7 @@ body { margin: 0; }
     <figure><svg viewBox="0 0 180 180" role="img" aria-label="Shirt"><use href="#shirt"/></svg></figure>
     <figure><svg viewBox="0 0 180 180" role="img" aria-label="Shirt"><use href="#shirt"/></svg></figure>
 </main>
+<a class="manifesto-link" href="info.html" aria-label="Läs manifestet" lang="sv"></a>
 <script>
 // Original FuzzyText technique: independent horizontal scanline offsets.
 // Animated logo.

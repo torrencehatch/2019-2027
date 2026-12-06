@@ -2,7 +2,7 @@
 
 - Preserve the pure black background, original animated Ghastly Panic logo, and minimal retro-digital aesthetic.
 - Keep sixteen unlabeled shirt silhouettes in four columns and four rows, with scroll space above and below. Keep the existing placeholders until merchandise artwork is supplied.
-- Keep the Swedish manifesto at public/info.html, with its animation and noindex. Leave it unlinked. Anyone with the URL can access it.
+- Keep the Swedish manifesto at public/info.html, with its animation and noindex. Link to it from the invisible full-width area at the bottom of the storefront viewport. Render the storefront directly below the manifesto. Once the storefront reaches the top of the viewport, remove the manifesto and replace the history entry while preserving the storefront scroll position.
 
 ## Cloudflare Workers Static Assets
 
