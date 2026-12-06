@@ -12,7 +12,7 @@ canvas{display:block;max-width:100%;height:auto}
 .manifesto canvas{margin:0 auto}
 .manifesto .fallback{white-space:normal}
 @media(max-width:600px){.manifesto{padding:120px 17px 65px}.manifesto p{margin-bottom:25px}}
-</style></head><body><main class="manifesto" lang="sv" aria-label="Manifesto"><p class="fuzzy">Jag kände det i mina ben när jag tittade i spegeln. Bilden som såg tillbaka på mig var så märklig och vacker att jag nästan kände en gnista av känslor i mitt kalla hjärta.</p>
+</style><script src="merchandise.js" defer></script></head><body><main class="manifesto" lang="sv" aria-label="Manifesto"><p class="fuzzy">Jag kände det i mina ben när jag tittade i spegeln. Bilden som såg tillbaka på mig var så märklig och vacker att jag nästan kände en gnista av känslor i mitt kalla hjärta.</p>
 <p class="fuzzy">Om jag hade dött i det ögonblicket skulle det ha varit en fantastisk stund för världen att förstå att jag hade levt, för första gången i hela min existens. Kanske såg jag äntligen det äkta, just där och då, långt från början.</p>
 <p class="fuzzy">Det var en enastående upplevelse. Resan hade varit så lång att jag nästan glömde hur mycket vi hade förlorat.</p>
 <p class="fuzzy">Jag har inget kvar att göra.</p>
@@ -59,7 +59,7 @@ for (const type of ['touchstart', 'touchend', 'touchcancel']) {
 viewport?.addEventListener('resize', scheduleSettledLayout, { passive: true });
 
 async function appendStorefront() {
-  const response = await fetch('./');
+  const response = await fetch('./', { cache: 'no-cache' });
   if (!response.ok) throw new Error(`Could not load storefront (${response.status})`);
   const page = new DOMParser().parseFromString(await response.text(), 'text/html');
   const hero = page.querySelector('.hero');

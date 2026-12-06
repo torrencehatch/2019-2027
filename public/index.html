@@ -16,38 +16,60 @@ body { margin: 0; }
 .hero { height: 100vh; height: 100svh; min-height: 360px; display: grid; place-items: center; padding: 0 16px; }
 .hero h1 { margin: 0; max-width: 100%; font: 400 clamp(110px, 24vw, 280px)/1 Ghastly, Impact, sans-serif; text-align: center; }
 .hero canvas { display: block; max-width: 100%; height: auto; margin: auto; }
-.shirts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(24px, 6vw, 64px) clamp(8px, 4vw, 36px); max-width: 1010px; margin: 0 auto; padding: 20px clamp(12px, 4vw, 40px) calc(max(100vh, 360px) + 20px); padding-bottom: calc(max(100svh, 360px) + 20px); }
-.shirts figure { margin: 0; text-align: center; }
-.shirts svg { display: block; width: 100%; max-width: 220px; height: auto; margin: auto; }
+.shirts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(30px, 8vw, 88px) clamp(10px, 4vw, 48px); max-width: 1040px; margin: 0 auto; padding: 20px clamp(18px, 5vw, 48px) calc(max(100vh, 360px) + 20px); padding-bottom: calc(max(100svh, 360px) + 20px); }
+.merchandise-image { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.merchandise-image img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; pointer-events: none; }
 .manifesto-link { position: fixed; inset: auto 0 0; height: 96px; z-index: 1; -webkit-tap-highlight-color: transparent; }
 .manifesto-link:focus-visible { outline: 1px solid #fff; outline-offset: -3px; }
 @media (max-width: 600px) {
   .hero h1 { font-size: clamp(90px, 40vw, 180px); }
 }
 </style>
+<script src="merchandise.js" defer></script>
 </head>
 <body>
 <header class="hero"><h1 class="fuzzy" data-logo>2019 ink</h1></header>
-<svg width="0" height="0" style="position: absolute" aria-hidden="true">
-  <symbol id="shirt" viewBox="0 0 180 180"><path d="M65 36 39 44 15 75 43 94 53 81 53 148 127 148 127 81 137 94 165 75 141 44 115 36Q108 51 90 51T65 36Z" fill="#191919" stroke="#5a5a5a" stroke-width="1.15" stroke-linejoin="round"/><path d="M65 36Q68 58 90 58T115 36M53 81l-7-27M127 81l7-27M57 143h66" fill="none" stroke="#383838" stroke-width="1"/></symbol>
-</svg>
-<main class="shirts" aria-label="Shirts">
-    <figure><svg viewBox="0 0 180 180" role="img" aria-label="Shirt"><use href="#shirt"/></svg></figure>
-    <figure><svg viewBox="0 0 180 180" role="img" aria-label="Shirt"><use href="#shirt"/></svg></figure>
-    <figure><svg viewBox="0 0 180 180" role="img" aria-label="Shirt"><use href="#shirt"/></svg></figure>
-    <figure><svg viewBox="0 0 180 180" role="img" aria-label="Shirt"><use href="#shirt"/></svg></figure>
-    <figure><svg viewBox="0 0 180 180" role="img" aria-label="Shirt"><use href="#shirt"/></svg></figure>
-    <figure><svg viewBox="0 0 180 180" role="img" aria-label="Shirt"><use href="#shirt"/></svg></figure>
-    <figure><svg viewBox="0 0 180 180" role="img" aria-label="Shirt"><use href="#shirt"/></svg></figure>
-    <figure><svg viewBox="0 0 180 180" role="img" aria-label="Shirt"><use href="#shirt"/></svg></figure>
-    <figure><svg viewBox="0 0 180 180" role="img" aria-label="Shirt"><use href="#shirt"/></svg></figure>
-    <figure><svg viewBox="0 0 180 180" role="img" aria-label="Shirt"><use href="#shirt"/></svg></figure>
-    <figure><svg viewBox="0 0 180 180" role="img" aria-label="Shirt"><use href="#shirt"/></svg></figure>
-    <figure><svg viewBox="0 0 180 180" role="img" aria-label="Shirt"><use href="#shirt"/></svg></figure>
-    <figure><svg viewBox="0 0 180 180" role="img" aria-label="Shirt"><use href="#shirt"/></svg></figure>
-    <figure><svg viewBox="0 0 180 180" role="img" aria-label="Shirt"><use href="#shirt"/></svg></figure>
-    <figure><svg viewBox="0 0 180 180" role="img" aria-label="Shirt"><use href="#shirt"/></svg></figure>
-    <figure><svg viewBox="0 0 180 180" role="img" aria-label="Shirt"><use href="#shirt"/></svg></figure>
+<main class="shirts" aria-label="Merchandise">
+  <div class="merchandise-image">
+    <img src="images/airbrush.webp" srcset="images/airbrush-480.webp 480w, images/airbrush.webp 1400w"
+         sizes="(min-width: 1040px) 213px, 23vw" width="1400" height="1123"
+         alt="White airbrush T-shirt" loading="lazy" decoding="async" draggable="false">
+  </div>
+  <div class="merchandise-image">
+    <img src="images/baroque.webp" srcset="images/baroque-480.webp 480w, images/baroque.webp 1254w"
+         sizes="(min-width: 1040px) 213px, 23vw" width="1254" height="1254"
+         alt="Black baroque long-sleeve" loading="lazy" decoding="async" draggable="false">
+  </div>
+  <div class="merchandise-image">
+    <img src="images/chrome.webp" srcset="images/chrome-480.webp 480w, images/chrome.webp 1400w"
+         sizes="(min-width: 1040px) 213px, 23vw" width="1400" height="1123"
+         alt="Black chrome T-shirt" loading="lazy" decoding="async" draggable="false">
+  </div>
+  <div class="merchandise-image">
+    <img src="images/engraved.webp" srcset="images/engraved-480.webp 480w, images/engraved.webp 1400w"
+         sizes="(min-width: 1040px) 213px, 23vw" width="1400" height="1123"
+         alt="Black engraved T-shirt" loading="lazy" decoding="async" draggable="false">
+  </div>
+  <div class="merchandise-image">
+    <img src="images/graffiti2.webp" srcset="images/graffiti2-480.webp 480w, images/graffiti2.webp 1400w"
+         sizes="(min-width: 1040px) 213px, 23vw" width="1400" height="1123"
+         alt="Black graffiti T-shirt" loading="lazy" decoding="async" draggable="false">
+  </div>
+  <div class="merchandise-image">
+    <img src="images/night.webp" srcset="images/night-480.webp 480w, images/night.webp 1254w"
+         sizes="(min-width: 1040px) 213px, 23vw" width="1254" height="1254"
+         alt="Black night hoodie" loading="lazy" decoding="async" draggable="false">
+  </div>
+  <div class="merchandise-image">
+    <img src="images/red.webp" srcset="images/red-480.webp 480w, images/red.webp 1400w"
+         sizes="(min-width: 1040px) 213px, 23vw" width="1400" height="1123"
+         alt="White T-shirt with red lettering" loading="lazy" decoding="async" draggable="false">
+  </div>
+  <div class="merchandise-image">
+    <img src="images/tribal.webp" srcset="images/tribal-480.webp 480w, images/tribal.webp 1254w"
+         sizes="(min-width: 1040px) 213px, 23vw" width="1254" height="1254"
+         alt="Black tribal hoodie" loading="lazy" decoding="async" draggable="false">
+  </div>
 </main>
 <a class="manifesto-link" href="info.html" aria-label="Läs manifestet" lang="sv"></a>
 <script>
