@@ -19,8 +19,24 @@ body { margin: 0; }
 .shirts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(30px, 8vw, 88px) clamp(10px, 4vw, 48px); max-width: 1040px; margin: 0 auto; padding: 20px clamp(18px, 5vw, 48px) calc(max(100vh, 360px) + 20px); padding-bottom: calc(max(100svh, 360px) + 20px); }
 .merchandise-image { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .merchandise-image img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; pointer-events: none; }
+button.merchandise-image { min-width: 0; padding: 0; border: 0; background: transparent; cursor: pointer; }
+button.merchandise-image:focus-visible { outline: 1px solid #fff; outline-offset: 4px; }
+html.merchandise-locked { overflow: hidden; overflow-anchor: none; scrollbar-gutter: stable; }
+html.merchandise-locked body { position: fixed; inset: var(--merchandise-scroll-top) 0 auto; }
+.merchandise-lightbox { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(0 0 0 / .64); overflow: hidden; overscroll-behavior: contain; opacity: 0; transition: opacity 150ms ease; }
+.merchandise-lightbox[open] { display: grid; place-items: center; }
+.merchandise-lightbox.is-visible { opacity: 1; }
+.merchandise-lightbox::backdrop { background: transparent; }
+.merchandise-lightbox .merchandise-image { width: min(88vw, 80vh, 800px); width: min(88vw, 80svh, 800px); aspect-ratio: 1; background: #000; outline: none; }
+@media (prefers-reduced-motion: reduce) { .merchandise-lightbox { transition: none; } }
 .manifesto-link { position: fixed; inset: auto 0 0; height: 96px; z-index: 1; -webkit-tap-highlight-color: transparent; }
 .manifesto-link:focus-visible { outline: 1px solid #fff; outline-offset: -3px; }
+.site-footer { max-width: 1040px; margin: 0 auto; padding: 0 clamp(18px, 5vw, 48px) max(32px, env(safe-area-inset-bottom)); font: 400 12px/1.5 Arial, Helvetica, sans-serif; }
+.site-footer nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 4vw, 48px); }
+.site-footer ul { margin: 0; padding: 0; list-style: none; }
+.site-footer a { position: relative; z-index: 2; display: inline-block; min-height: 24px; padding: 3px 0; color: #fff; text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+.site-footer a:focus-visible { outline: 1px solid #fff; outline-offset: 3px; }
 @media (max-width: 600px) {
   .hero h1 { font-size: clamp(90px, 40vw, 180px); }
 }
@@ -30,47 +46,55 @@ body { margin: 0; }
 <body>
 <header class="hero"><h1 class="fuzzy" data-logo>2019 ink</h1></header>
 <main class="shirts" aria-label="Merchandise">
-  <div class="merchandise-image">
+  <button class="merchandise-image" type="button" aria-haspopup="dialog">
     <img src="images/airbrush.webp" srcset="images/airbrush-480.webp 480w, images/airbrush.webp 1400w"
          sizes="(min-width: 1040px) 213px, 23vw" width="1400" height="1123"
          alt="White airbrush T-shirt" loading="lazy" decoding="async" draggable="false">
-  </div>
-  <div class="merchandise-image">
+  </button>
+  <button class="merchandise-image" type="button" aria-haspopup="dialog">
     <img src="images/baroque.webp" srcset="images/baroque-480.webp 480w, images/baroque.webp 1254w"
          sizes="(min-width: 1040px) 213px, 23vw" width="1254" height="1254"
          alt="Black baroque long-sleeve" loading="lazy" decoding="async" draggable="false">
-  </div>
-  <div class="merchandise-image">
+  </button>
+  <button class="merchandise-image" type="button" aria-haspopup="dialog">
     <img src="images/chrome.webp" srcset="images/chrome-480.webp 480w, images/chrome.webp 1400w"
          sizes="(min-width: 1040px) 213px, 23vw" width="1400" height="1123"
          alt="Black chrome T-shirt" loading="lazy" decoding="async" draggable="false">
-  </div>
-  <div class="merchandise-image">
+  </button>
+  <button class="merchandise-image" type="button" aria-haspopup="dialog">
     <img src="images/engraved.webp" srcset="images/engraved-480.webp 480w, images/engraved.webp 1400w"
          sizes="(min-width: 1040px) 213px, 23vw" width="1400" height="1123"
          alt="Black engraved T-shirt" loading="lazy" decoding="async" draggable="false">
-  </div>
-  <div class="merchandise-image">
+  </button>
+  <button class="merchandise-image" type="button" aria-haspopup="dialog">
     <img src="images/graffiti2.webp" srcset="images/graffiti2-480.webp 480w, images/graffiti2.webp 1400w"
          sizes="(min-width: 1040px) 213px, 23vw" width="1400" height="1123"
          alt="Black graffiti T-shirt" loading="lazy" decoding="async" draggable="false">
-  </div>
-  <div class="merchandise-image">
+  </button>
+  <button class="merchandise-image" type="button" aria-haspopup="dialog">
     <img src="images/night.webp" srcset="images/night-480.webp 480w, images/night.webp 1254w"
          sizes="(min-width: 1040px) 213px, 23vw" width="1254" height="1254"
          alt="Black night hoodie" loading="lazy" decoding="async" draggable="false">
-  </div>
-  <div class="merchandise-image">
+  </button>
+  <button class="merchandise-image" type="button" aria-haspopup="dialog">
     <img src="images/red.webp" srcset="images/red-480.webp 480w, images/red.webp 1400w"
          sizes="(min-width: 1040px) 213px, 23vw" width="1400" height="1123"
          alt="White T-shirt with red lettering" loading="lazy" decoding="async" draggable="false">
-  </div>
-  <div class="merchandise-image">
+  </button>
+  <button class="merchandise-image" type="button" aria-haspopup="dialog">
     <img src="images/tribal.webp" srcset="images/tribal-480.webp 480w, images/tribal.webp 1254w"
          sizes="(min-width: 1040px) 213px, 23vw" width="1254" height="1254"
          alt="Black tribal hoodie" loading="lazy" decoding="async" draggable="false">
-  </div>
+  </button>
 </main>
+<footer class="site-footer">
+  <nav aria-label="Site information">
+    <ul><li><a href="about">about</a></li><li><a href="contact">contact</a></li></ul>
+    <ul><li><a href="faq">f.a.q.</a></li><li><a href="sizing">sizing</a></li></ul>
+    <ul><li><a href="terms">terms</a></li><li><a href="privacy">privacy</a></li></ul>
+    <ul><li><a href="mailing-list">mailing list</a></li></ul>
+  </nav>
+</footer>
 <a class="manifesto-link" href="info.html" aria-label="Läs manifestet" lang="sv"></a>
 <script>
 // Original FuzzyText technique: independent horizontal scanline offsets.
