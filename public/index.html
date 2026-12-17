@@ -16,7 +16,7 @@ body { margin: 0; }
 .hero { height: 100vh; height: 100svh; min-height: 360px; display: grid; place-items: center; padding: 0 16px; }
 .hero h1 { margin: 0; max-width: 100%; font: 400 clamp(110px, 24vw, 280px)/1 Ghastly, Impact, sans-serif; text-align: center; }
 .hero canvas { display: block; max-width: 100%; height: auto; margin: auto; }
-.shirts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(30px, 8vw, 88px) clamp(10px, 4vw, 48px); max-width: 1040px; margin: 0 auto; padding: 20px clamp(18px, 5vw, 48px) calc(max(100vh, 360px) + 20px); padding-bottom: calc(max(100svh, 360px) + 20px); }
+.shirts { display: grid; grid-template-columns: minmax(0, 320px); justify-content: center; max-width: 1040px; margin: 0 auto; padding: 20px clamp(18px, 5vw, 48px) calc(max(100vh, 360px) + 20px); padding-bottom: calc(max(100svh, 360px) + 20px); }
 .merchandise-image { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .merchandise-image img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; pointer-events: none; }
 button.merchandise-image { min-width: 0; padding: 0; border: 0; background: transparent; cursor: pointer; }
@@ -47,44 +47,9 @@ html.merchandise-locked body { position: fixed; inset: var(--merchandise-scroll-
 <header class="hero"><h1 class="fuzzy" data-logo>2019 ink</h1></header>
 <main class="shirts" aria-label="Merchandise">
   <button class="merchandise-image" type="button" aria-haspopup="dialog">
-    <img src="images/shirt-7e.webp" srcset="images/shirt-7e-480.webp 480w, images/shirt-7e.webp 1400w"
-         sizes="(min-width: 1040px) 213px, 23vw" width="1400" height="1123"
-         alt="Shirt placeholder" loading="lazy" decoding="async" draggable="false">
-  </button>
-  <button class="merchandise-image" type="button" aria-haspopup="dialog">
-    <img src="images/shirt-7e.webp" srcset="images/shirt-7e-480.webp 480w, images/shirt-7e.webp 1400w"
-         sizes="(min-width: 1040px) 213px, 23vw" width="1400" height="1123"
-         alt="Shirt placeholder" loading="lazy" decoding="async" draggable="false">
-  </button>
-  <button class="merchandise-image" type="button" aria-haspopup="dialog">
-    <img src="images/shirt-7e.webp" srcset="images/shirt-7e-480.webp 480w, images/shirt-7e.webp 1400w"
-         sizes="(min-width: 1040px) 213px, 23vw" width="1400" height="1123"
-         alt="Shirt placeholder" loading="lazy" decoding="async" draggable="false">
-  </button>
-  <button class="merchandise-image" type="button" aria-haspopup="dialog">
-    <img src="images/shirt-7e.webp" srcset="images/shirt-7e-480.webp 480w, images/shirt-7e.webp 1400w"
-         sizes="(min-width: 1040px) 213px, 23vw" width="1400" height="1123"
-         alt="Shirt placeholder" loading="lazy" decoding="async" draggable="false">
-  </button>
-  <button class="merchandise-image" type="button" aria-haspopup="dialog">
-    <img src="images/shirt-7e.webp" srcset="images/shirt-7e-480.webp 480w, images/shirt-7e.webp 1400w"
-         sizes="(min-width: 1040px) 213px, 23vw" width="1400" height="1123"
-         alt="Shirt placeholder" loading="lazy" decoding="async" draggable="false">
-  </button>
-  <button class="merchandise-image" type="button" aria-haspopup="dialog">
-    <img src="images/shirt-7e.webp" srcset="images/shirt-7e-480.webp 480w, images/shirt-7e.webp 1400w"
-         sizes="(min-width: 1040px) 213px, 23vw" width="1400" height="1123"
-         alt="Shirt placeholder" loading="lazy" decoding="async" draggable="false">
-  </button>
-  <button class="merchandise-image" type="button" aria-haspopup="dialog">
-    <img src="images/shirt-7e.webp" srcset="images/shirt-7e-480.webp 480w, images/shirt-7e.webp 1400w"
-         sizes="(min-width: 1040px) 213px, 23vw" width="1400" height="1123"
-         alt="Shirt placeholder" loading="lazy" decoding="async" draggable="false">
-  </button>
-  <button class="merchandise-image" type="button" aria-haspopup="dialog">
-    <img src="images/shirt-7e.webp" srcset="images/shirt-7e-480.webp 480w, images/shirt-7e.webp 1400w"
-         sizes="(min-width: 1040px) 213px, 23vw" width="1400" height="1123"
-         alt="Shirt placeholder" loading="lazy" decoding="async" draggable="false">
+    <img src="images/shirt-2019-ink.png"
+         width="1400" height="1123"
+         alt="Black T-shirt with silver 2019 ink lettering" loading="lazy" decoding="async" draggable="false">
   </button>
 </main>
 <footer class="site-footer">
